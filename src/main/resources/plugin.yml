@@ -1,0 +1,11 @@
+name: BosyEpet
+version: 1.0.0
+main: pl.bosy.epet.EpetPlugin
+api-version: '1.21.4'
+commands:
+  epet:
+    usage: /epet give <gracz> <smak|all>
+    permission: epet.admin
+permissions:
+  epet.admin: { default: op }
+  epet.bypass: { default: false }

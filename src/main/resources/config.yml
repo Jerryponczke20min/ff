@@ -1,0 +1,4 @@
+cooldown-seconds: 90
+radius: 6
+# Bezposredni link do zipa z resource packiem (puste = nie wysylaj)
+resource-pack-url: ""
