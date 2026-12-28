@@ -8,7 +8,8 @@ public enum Flavor {
     WINOGRONO("Winogrono", Color.fromRGB(150, 70, 220), '\uE003', "Graczom w 6 kratkach", "miesza przedmioty na pasku"),
     ARBUZ("Arbuz", Color.fromRGB(230, 50, 60), '\uE004', "Podbijasz graczy: pajęczyna, ciemność,", "wolne chodzenie 5 s, brak niszczenia 3 s"),
     CYTRYNA("Cytryna", Color.fromRGB(255, 225, 40), '\uE005', "Szybkość II na 15 s", "Siła II na 10 s"),
-    JAGODA("Jagoda", Color.fromRGB(50, 70, 190), '\uE006', "Niewidzialność na 6 s", "(zbroja zostaje widoczna)");
+    JAGODA("Jagoda", Color.fromRGB(50, 70, 190), '\uE006', "Znikasz razem ze zbroją na 3 s,", "a Twoja kopia ucieka w losową stronę"),
+    SAKURA("Sakura (legendarny)", Color.fromRGB(255, 183, 213), '\uE001', "Płatki wiśni wokół Ciebie,", "Regeneracja II przez 6 s");
 
     public final String label;
     public final Color color;

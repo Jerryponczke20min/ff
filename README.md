@@ -17,7 +17,13 @@ Po wrzuceniu na GitHub: zakładka Actions → build → pobierz artefakty `plugi
 - winogrono: miesza hotbar
 - arbuz: podbicie, blokada niszczenia 3 s, pajęczyna, ciemność i wolne chodzenie 5 s
 - cytryna: Szybkość II 15 s, Siła II 10 s
-- jagoda: niewidzialność 6 s (zbroja zostaje widoczna)
+- jagoda: znikasz ze zbroją na 3 s, kopia (armor stand) biegnie w losową stronę
 
 Efekty na innych działają tylko w światach z włączonym PvP.
 Uprawnienie `epet.bypass` chroni przed efektami.
+
+## Wkłady, strefy, Sakura
+- pełny e-pet = 5 użyć; kucnij + prawy przycisk dolewa z wkładu tego samego smaku
+- /wklady - sklep (płatność forsą z BosyBoard; 500$, Sakura 2000$; zmiana: /wklady cena)
+- /epet strefa pos1 | pos2 | dodaj <nazwa> | usun <nazwa> | lista
+- /epet give <gracz> sakura - legendarny (np. jako komenda w nagrodzie z bossa)

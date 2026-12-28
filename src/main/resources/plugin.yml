@@ -2,10 +2,13 @@ name: BosyEpet
 version: 1.0.0
 main: pl.bosy.epet.EpetPlugin
 api-version: '1.21.4'
+softdepend: [BosyBoard]
 commands:
   epet:
     usage: /epet give <gracz> <smak|all>
     permission: epet.admin
+  wklady:
+    usage: /wklady
 permissions:
   epet.admin: { default: op }
   epet.bypass: { default: false }
