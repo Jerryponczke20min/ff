@@ -47,6 +47,7 @@ public class EpetPlugin extends JavaPlugin implements Listener {
         flavorKey = new NamespacedKey(this, "flavor");
         slowKey = new NamespacedKey(this, "slow");
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getScheduler().runTaskTimer(this, () -> getServer().getOnlinePlayers().forEach(this::refresh), 10, 10);
     }
 
     @Override
@@ -62,10 +63,49 @@ public class EpetPlugin extends JavaPlugin implements Listener {
         meta.displayName(Component.text("E-pet: " + f.label, TextColor.color(f.color.asRGB()))
                 .decoration(TextDecoration.ITALIC, false));
         meta.setItemModel(new NamespacedKey("epet", f.id()));
+        meta.lore(lore(f));
         meta.setMaxStackSize(1);
         meta.getPersistentDataContainer().set(flavorKey, PersistentDataType.STRING, f.name());
         item.setItemMeta(meta);
         return item;
+    }
+
+    private List<Component> lore(Flavor f) {
+        return List.of(line(f.line1, NamedTextColor.GRAY), line(f.line2, NamedTextColor.GRAY),
+                line("Cooldown: " + getConfig().getLong("cooldown-seconds") + " s", NamedTextColor.DARK_GRAY),
+                line("Prawy przycisk, aby użyć", NamedTextColor.YELLOW));
+    }
+
+    private static Component line(String text, NamedTextColor color) {
+        return Component.text(text, color).decoration(TextDecoration.ITALIC, false);
+    }
+
+    /** Ustawia poziom plynu (0-8) na wszystkich e-petach gracza i pasek napelniania. */
+    private void refresh(Player p) {
+        long total = Math.max(1, getConfig().getLong("cooldown-seconds") * 1000);
+        ItemStack[] items = p.getInventory().getContents();
+        for (int i = 0; i < items.length; i++) {
+            Flavor f = flavorOf(items[i]);
+            if (f == null) continue;
+            long left = Math.max(0, cooldowns.getOrDefault(p.getUniqueId() + ":" + f.name(), 0L) - System.currentTimeMillis());
+            int level = (int) Math.max(0, Math.min(8, (total - left) * 8 / total));
+            NamespacedKey model = new NamespacedKey("epet", level == 8 ? f.id() : f.id() + "_" + level);
+            ItemMeta meta = items[i].getItemMeta();
+            if (model.equals(meta.getItemModel()) && meta.hasLore()) continue;
+            meta.setItemModel(model);
+            meta.lore(lore(f));
+            items[i].setItemMeta(meta);
+            p.getInventory().setItem(i, items[i]);
+        }
+        Flavor held = flavorOf(p.getInventory().getItemInMainHand());
+        if (held == null) return;
+        long left = cooldowns.getOrDefault(p.getUniqueId() + ":" + held.name(), 0L) - System.currentTimeMillis();
+        if (left <= 0) return;
+        int full = (int) Math.max(0, Math.min(20, (total - left) * 20 / total));
+        p.sendActionBar(Component.text("Napełnianie ", NamedTextColor.GRAY)
+                .append(Component.text("|".repeat(full), TextColor.color(held.color.asRGB())))
+                .append(Component.text("|".repeat(20 - full), NamedTextColor.DARK_GRAY))
+                .append(Component.text(" " + (left + 999) / 1000 + " s", NamedTextColor.GRAY)));
     }
 
     private Flavor flavorOf(ItemStack item) {
@@ -99,6 +139,7 @@ public class EpetPlugin extends JavaPlugin implements Listener {
         }
         cooldowns.put(key, now + getConfig().getLong("cooldown-seconds") * 1000);
         cloud(user, f);
+        getServer().getScheduler().runTask(this, () -> refresh(user));
         user.getWorld().playSound(user.getLocation(), Sound.BLOCK_FIRE_EXTINGUISH, 0.8f, 0.7f);
         apply(user, f);
     }
